@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>R Suravika Jeshi | Chemical Engineering Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of R Suravika Jeshi, a B.Tech Chemical Engineering student in Coimbatore. Lists four engineering projects, each with its own detail page, plus education, skills and achievements. Styled like a process flow diagram.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#14293b;--mute:#566b7a;--teal:#1b7f87;--line:#cdd9d9;--amber:#d98a1f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191f;--card:#17232b;--ink:#e6eef0;--mute:#9bb0b8;--teal:#4fc1c8;--line:#2c3e48;--amber:#f0b04f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10191f;--card:#17232b;--ink:#e6eef0;--mute:#9bb0b8;--teal:#4fc1c8;--line:#2c3e48;--amber:#f0b04f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.sans{font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 22px 80px}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:1.5rem;margin:48px 0 14px}
+h3{font-size:1.1rem;margin:28px 0 6px;color:var(--teal)}
+.sub{color:var(--mute);margin:0 0 22px}
+.contact{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.95rem;margin:0}
+.flow{position:relative;margin:8px 0 0;padding-left:34px}
+.flow:before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:4px;background:var(--teal);border-radius:2px}
+.proj{position:relative;display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:0 0 14px;color:inherit;text-decoration:none;cursor:pointer;font:inherit}
+.proj:before{content:"";position:absolute;left:-33px;top:22px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--teal)}
+.proj:hover{border-color:var(--teal)}
+.proj:hover:before{background:var(--amber)}
+.proj b{display:block;font:700 1.15rem "Bricolage Grotesque","Segoe UI",Arial,sans-serif}
+.proj span{color:var(--mute);font-size:.95rem}
+ul{padding-left:20px;margin:8px 0}
+li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:2px 10px;font-size:.9rem;margin:0}
+.back{display:inline-block;margin-bottom:28px;font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif}
+.step{border-left:4px solid var(--teal);padding-left:16px;margin:14px 0}
+.step b{font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif}
+footer{margin-top:60px;color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.proj{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var P=[
+{id:"smart-water",t:"Smart Water Management System",s:"Monitoring and controlling water use to cut waste.",
+tags:["Sensors","Automation","Water conservation"],
+over:"A system designed to track how water is stored and used, and to reduce losses from overflow, leaks and over-use.",
+prob:"Water is often wasted because tanks overflow, leaks go unnoticed and usage is not measured. Manual checking is slow and unreliable.",
+steps:[["Measure","Sense water level and flow at the points where losses are most likely."],["Decide","Compare readings with set limits to spot overflow, low levels or unusual use."],["Act","Switch supply on or off automatically and alert the user when something is wrong."]],
+role:"Describe your part here: for example the design, the logic, the circuit or the presentation.",
+learn:["How measurement and control work together in a real process","Why water conservation matters in chemical and municipal systems","Turning a real-world problem into a working system design"]},
+{id:"rain-wiper",t:"Automatic Rain-Sensing Bus Wiper",s:"A wiper that switches on by itself when it rains.",
+tags:["Rain sensor","Embedded control","Vehicle safety"],
+over:"A bus wiper that detects rain and starts moving without the driver having to reach for a switch.",
+prob:"Drivers who operate wipers by hand lose attention during sudden rain. An automatic wiper keeps the windshield clear and keeps eyes on the road.",
+steps:[["Detect","A rain sensor registers water on the windshield."],["Process","A controller reads the signal and decides when the wiper should run."],["Respond","A motor drives the wiper, and it stops once the glass is dry."]],
+role:"Describe your part here: for example the circuit, the code in C, or testing.",
+learn:["How sensors and motors connect through a controller","How small automation improves everyday safety","Testing a design against real conditions"]},
+{id:"carbon",t:"Carbon Footprint Calculation",s:"Estimating the CO\u2082 produced by everyday activities.",
+tags:["C programming","Emission factors","Sustainability"],
+over:"A calculation that converts activity data such as electricity, travel and fuel into an estimate of carbon dioxide emissions.",
+prob:"Emissions are hard to act on when they cannot be seen. A clear number shows where the biggest sources are and what to reduce first.",
+steps:[["Collect","Take inputs such as units of electricity, distance travelled and fuel used."],["Calculate","Multiply each input by its emission factor and add the results."],["Report","Show the total and which activity contributes most."]],
+role:"Describe your part here: for example the calculation method, the program or the data collection.",
+learn:["How emission factors turn activity into CO\u2082 figures","Why sustainability is central to chemical engineering","Writing a clear, step-by-step calculation"]},
+{id:"reactor",t:"Chemical Reactor Performance Simulation System",s:"Simulating how a reactor behaves as conditions change.",
+tags:["MATLAB","Reaction engineering","Simulation"],
+over:"A simulation that predicts reactor performance, such as conversion and output, as operating conditions change.",
+prob:"Testing every condition on a real reactor is costly and slow. A model lets you compare options before running an experiment.",
+steps:[["Model","Write the reaction rate and balance equations for the reactor."],["Simulate","Solve the equations in MATLAB across a range of temperature, time or feed values."],["Analyse","Plot the results and find the conditions that give the best performance."]],
+role:"Describe your part here: for example the model equations, the MATLAB code or the analysis.",
+learn:["How reactor design equations are solved numerically","Using MATLAB to compare operating conditions","Reading plots to choose better process conditions"]}
+];
+var app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function li(a){return a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")}
+function home(){
+app.innerHTML=
+'<h1>R Suravika Jeshi</h1><p class="sub sans">B.Tech Chemical Engineering student, KPR Institute of Engineering and Technology</p>'+
+'<p class="contact sans"><span>Coimbatore</span><a href="mailto:suravikajeshi@gmail.com">suravikajeshi@gmail.com</a><a href="tel:6382179939">6382179939</a></p>'+
+'<h2>About me</h2><p>I am a motivated chemical engineering student who likes learning new technologies, building practical skills and solving real-world problems. I want to gain hands-on experience, work in teams and contribute to sustainable engineering solutions.</p>'+
+'<h2>Projects</h2><p class="sub">Select a project to see the problem, the approach and what I learned.</p><div class="flow">'+
+P.map(function(p){return '<a class="proj" href="#'+p.id+'"><b>'+esc(p.t)+'</b><span>'+esc(p.s)+'</span></a>'}).join("")+'</div>'+
+'<h2>Education</h2><ul><li><b>B.Tech in Chemical Engineering</b>, KPR Institute of Engineering and Technology (pursuing)</li><li><b>Higher Secondary (12th)</b>, SBK International School (CBSE), 2026</li><li><b>SSLC (10th)</b>, SBK International School (CBSE), 2024</li></ul>'+
+'<h2>Skills</h2><ul class="tags"><li>C Programming</li><li>Microsoft PowerPoint</li><li>MATLAB</li><li>Teamwork</li><li>Time management</li></ul>'+
+'<h2>Certifications and achievements</h2><ul><li>Completed MATLAB Onramp</li><li>Completed Onramp Statics</li><li>AWS Training</li><li>Scored 55 points in the IGEN Project</li><li>Participated in the Vijay Diwas 2026 Defence Knowledge Quiz</li><li>Team winner, Anna University Zone 9 Table Tennis Tournament, held at Dr. N.G.P. Institute of Technology</li></ul>'+
+'<footer>Career objective: to gain practical experience in chemical engineering, strengthen my problem-solving skills and contribute to innovative, sustainable solutions.</footer>';
+}
+function detail(i){
+var p=P[i],n=P[(i+1)%P.length],v=P[(i+P.length-1)%P.length];
+app.innerHTML=
+'<a class="back" href="#home">Back to all projects</a><h1>'+esc(p.t)+'</h1><p class="sub sans">'+esc(p.s)+'</p>'+
+'<ul class="tags">'+li(p.tags)+'</ul>'+
+'<h3>Overview</h3><p>'+esc(p.over)+'</p><h3>The problem</h3><p>'+esc(p.prob)+'</p><h3>How it works</h3>'+
+p.steps.map(function(s){return '<div class="step"><b>'+esc(s[0])+'</b><br>'+esc(s[1])+'</div>'}).join("")+
+'<h3>My role</h3><p>'+esc(p.role)+'</p><h3>What I learned</h3><ul>'+li(p.learn)+'</ul>'+
+'<div class="pn"><a href="#'+v.id+'">Previous: '+esc(v.t)+'</a><a href="#'+n.id+'">Next: '+esc(n.t)+'</a></div>';
+}
+function route(){
+var h=location.hash.replace("#",""),i=P.findIndex(function(p){return p.id===h});
+if(i<0)home();else detail(i);
+window.scrollTo(0,0);document.title=(i<0?"R Suravika Jeshi":P[i].t)+" | Portfolio";
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>

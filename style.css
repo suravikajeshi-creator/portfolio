@@ -1,0 +1,190 @@
+
+:root {
+    --bg: #f6f8f7;
+    --card: #fff;
+    --ink: #14293b;
+    --mute: #566b7a;
+    --teal: #1b7f87;
+    --line: #cdd9d9;
+    --amber: #d98a1f;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 18px/1.65 "Source Serif 4", Georgia, serif;
+  }
+  
+  h1, h2, h3, .sans {
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+  }
+  
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 22px 80px;
+  }
+  
+  a {
+    color: var(--teal);
+  }
+  
+  h1 {
+    font-size: clamp(2.2rem, 8vw, 3.4rem);
+    line-height: 1.05;
+    margin: 0 0 10px;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+    margin: 48px 0 14px;
+  }
+  
+  h3 {
+    font-size: 1.1rem;
+    margin: 28px 0 6px;
+    color: var(--teal);
+  }
+  
+  .sub {
+    color: var(--mute);
+    margin: 0 0 22px;
+  }
+  
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    font-size: .95rem;
+  }
+  
+  .flow {
+    position: relative;
+    margin: 8px 0 0;
+    padding-left: 34px;
+  }
+  
+  .flow:before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    background: var(--teal);
+    border-radius: 2px;
+  }
+  
+  .proj {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin: 0 0 14px;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+  }
+  
+  .proj:before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 4px solid var(--teal);
+  }
+  
+  .proj:hover {
+    border-color: var(--teal);
+  }
+  
+  .proj:hover:before {
+    background: var(--amber);
+  }
+  
+  .proj b {
+    display: block;
+    font: 700 1.15rem "Bricolage Grotesque", Arial, sans-serif;
+  }
+  
+  .proj span {
+    color: var(--mute);
+    font-size: .95rem;
+  }
+  
+  ul {
+    padding-left: 20px;
+  }
+  
+  li {
+    margin: 4px 0;
+  }
+  
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .tags li {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-size: .9rem;
+  }
+  
+  .back {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-family: Arial, sans-serif;
+  }
+  
+  .step {
+    border-left: 4px solid var(--teal);
+    padding-left: 16px;
+    margin: 14px 0;
+  }
+  
+  .pn {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    font-family: Arial, sans-serif;
+  }
+  
+  footer {
+    margin-top: 60px;
+    color: var(--mute);
+    font-size: .9rem;
+  }
+  
+  @media (max-width: 600px) {
+    main {
+      padding: 28px 18px 60px;
+    }
+  
+    .pn {
+      flex-direction: column;
+    }
+  }
+  
